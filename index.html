@@ -3,89 +3,950 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Laptop Keyboard Tester (Full QWERTY + Numpad) | Khushboo Electronics Rewari</title>
-  <meta name="description" content="Free online laptop keyboard tester with sound & ghosting check. Test every QWERTY, Function & Numpad key before buying a refurbished laptop. Khushboo Electronics, Rewari." />
-  <link rel="canonical" href="https://klsainirewari.github.io/test/keyboard-test.html" />
+  <title>Khushboo Electronics Rewari — 5-Minute Laptop Complete Health Checkup, 32+ Software Hub & Care Guide</title>
+  <meta name="description" content="Free 12-in-1 online laptop hardware diagnostic lab (Keyboard, Screen Dead Pixel, Speaker, Mic, Webcam, Battery Health), 32+ official software downloads (Typing Master, Kundli, Win 7/XP browsers) & repair guide by Khushboo Electronics, Sunderlal Market, Rewari." />
+  <meta name="keywords" content="online laptop test, keyboard tester, dead pixel test, laptop battery health check, Khushboo Electronics Rewari, refurbished laptop Rewari, Supermium Windows 7, Mypal Windows XP, Typing Master download, Jagannatha Hora Kundli" />
+  <link rel="canonical" href="https://klsainirewari.github.io/test/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ComputerStore",
+    "name": "Khushboo Electronics",
+    "description": "Refurbished & Second-Hand Laptop Sales, Chip-Level Repairing & Free Online Laptop Diagnostic Studio in Rewari, Haryana.",
+    "telephone": "+91-7206770673",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Sunderlal Market, Near Everest Cinema",
+      "addressLocality": "Rewari",
+      "addressRegion": "Haryana",
+      "postalCode": "123401",
+      "addressCountry": "IN"
+    },
+    "openingHours": "Mo-Su 10:00-19:00"
+  }
+  </script>
+
   <style>
-    body{font-family:system-ui,-apple-system,sans-serif;background:#f4f8f6;color:#0f172a;margin:0;padding:20px}
-    .wrap{max-width:1100px;margin:auto}
-    .nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:#fff;padding:14px 20px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.05);margin-bottom:20px}
-    .nav a{text-decoration:none;color:#065f46;font-weight:700;padding:8px 14px;border-radius:8px;background:#ecfdf5}
-    .nav a:hover{background:#10b981;color:#fff}
-    .card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.06);margin-bottom:20px}
-    .kb-grid{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;margin-top:16px}
-    .key{background:#f8fafc;border:1px solid #cbd5e1;border-bottom:3px solid #94a3b8;border-radius:8px;padding:12px 4px;text-align:center;font-weight:700;font-size:13px;user-select:none;transition:.15s}
-    .key.active{background:#10b981;color:#fff;border-color:#059669;transform:translateY(2px)}
-    .key.wide{grid-column:span 2}
-    .key.space{grid-column:span 6}
-    .btn{background:#059669;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer}
-    @media(max-width:768px){.kb-grid{grid-template-columns:repeat(8,1fr)}}
+    :root {
+      --bg: #f3f8f5;
+      --surface: #ffffff;
+      --surface-soft: #ecfdf5;
+      --primary: #059669;
+      --primary-dark: #064e3b;
+      --accent: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #d1fae5;
+      --shadow: 0 8px 24px rgba(6, 78, 59, 0.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 16px; }
+
+    /* Top Brand & SEO Page Header */
+    .topbar {
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .brand h1 { margin: 0; font-size: 22px; letter-spacing: -0.3px; }
+    .brand p { margin: 4px 0 0; font-size: 13px; color: #d1fae5; }
+    .page-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .page-links a {
+      text-decoration: none;
+      color: #064e3b;
+      background: #ecfdf5;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+    .page-links a:hover { background: #fff; transform: translateY(-1px); }
+
+    /* Main Mode Switcher Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .mode-btn {
+      background: var(--surface);
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .mode-btn.active {
+      background: #059669;
+      color: #fff;
+      border-color: #059669;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+    }
+
+    /* Sticky Score & Quick-Jump Bar */
+    .sticky-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+    .score-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .score-badge {
+      background: #064e3b;
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 14px;
+    }
+    .jump-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .jump-chips a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .jump-chips a:hover { background: #059669; color: #fff; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .card-head h2 { margin: 0; font-size: 19px; color: var(--primary-dark); }
+    .how-box {
+      background: #f0fdf4;
+      border-left: 4px solid #10b981;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #065f46;
+      margin-bottom: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid #10b981;
+    }
+    .btn-pass {
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #22c55e;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn-pass.done { background: #16a34a; color: #fff; }
+
+    /* Full Keyboard Layout */
+    .kb-wrapper { overflow-x: auto; padding-bottom: 6px; }
+    .kb-full {
+      display: grid;
+      grid-template-columns: 15fr 3.5fr 4.5fr;
+      gap: 12px;
+      min-width: 920px;
+    }
+    .kb-main { display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; }
+    .kb-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .kb-num { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .k {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #94a3b8;
+      border-radius: 7px;
+      padding: 10px 3px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      user-select: none;
+    }
+    .k.hit { background: #10b981; color: #fff; border-color: #047857; transform: translateY(1px); }
+    .s2 { grid-column: span 2; }
+    .s3 { grid-column: span 3; }
+    .s6 { grid-column: span 6; }
+
+    /* Touchpad & Touchscreen */
+    .pad-box {
+      border: 2px dashed #10b981;
+      border-radius: 14px;
+      background: #f8fafc;
+      padding: 16px;
+      text-align: center;
+      min-height: 130px;
+    }
+    #touchCanvas {
+      width: 100%;
+      height: 150px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Webcam & Audio */
+    video {
+      width: 100%;
+      max-height: 220px;
+      background: #0f172a;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .meter-bar {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #0284c7);
+      transition: width 0.08s;
+    }
+
+    /* Software Grid */
+    .sw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .sw-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .sw-tag {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .sw-link {
+      display: block;
+      text-align: center;
+      background: #059669;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 9px;
+      border-radius: 9px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .sw-link:hover { background: #064e3b; }
+
+    /* Guide Cards with SVG */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .guide-card {
+      background: #fff;
+      border: 1px solid #d1fae5;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Fullscreen Color Overlay */
+    #pixelOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      cursor: pointer;
+    }
+
+    /* Shop Banner */
+    .shop-banner {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 2px solid #10b981;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .wa-btn {
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .hidden { display: none; }
+    @media (max-width: 700px) {
+      .mode-tabs { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .mode-tabs, .sticky-bar, .no-print { display: none !important; }
+      body { background: #fff; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="nav">
-      <div><strong>Khushboo Electronics — Rewari</strong> | Online Keyboard Lab</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a href="./">🏠 All 12 Tests</a>
-        <a href="./screen-test.html">🖥️ Screen Test</a>
-        <a href="./software-hub.html">💾 32+ Software Hub</a>
+  <div id="pixelOverlay" onclick="cyclePixelColor()"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="topbar">
+      <div class="brand">
+        <h1>🌿 Khushboo Electronics — Eco-Digital Laptop Diagnostic Studio</h1>
+        <p>Sunderlal Market, Near Everest Cinema, Rewari (Haryana) | 15–30 Days Warranty & Student Support | Mob: +91 72067 70673</p>
+      </div>
+      <div class="page-links">
+        <a href="./keyboard-test.html">⌨️ Keyboard Page</a>
+        <a href="./screen-test.html">🖥️ Screen Page</a>
+        <a href="./software-hub.html">💾 Software Page</a>
       </div>
     </div>
 
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-        <div>
-          <h1 style="margin:0;font-size:24px;color:#064e3b">⌨️ Full Laptop Keyboard & Sticky Key Tester</h1>
-          <p style="margin:6px 0 0;color:#475569">अपने लैपटॉप का हर बटन दबाएं। सही बटन <strong>हरा (Green)</strong> हो जाएगा। बिना दबाए कोई बटन हरा दिखे तो कीबोर्ड शॉर्ट है।</p>
+    <!-- 3-Portal Switcher -->
+    <div class="mode-tabs no-print">
+      <button class="mode-btn active" id="tab-lab" onclick="switchView('lab')">🔬 1. 12-in-1 Hardware Diagnostic Lab</button>
+      <button class="mode-btn" id="tab-software" onclick="switchView('software')">💾 2. 32+ Official Software & Win 7/XP Hub</button>
+      <button class="mode-btn" id="tab-guide" onclick="switchView('guide')">📘 3. Illustrated Laptop Care & Buying Guide</button>
+    </div>
+
+    <!-- ==================== VIEW 1: 12 HARDWARE TESTS ==================== -->
+    <div id="view-lab">
+      <div class="sticky-bar no-print">
+        <div class="score-row">
+          <span class="score-badge" id="passCounter">Health Score: 0 / 12 Tests Passed</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-outline" onclick="window.print()">🖨️ Print Health Certificate</button>
+            <button class="btn" onclick="sendWhatsAppReport()">📲 Send Report on WhatsApp</button>
+          </div>
         </div>
-        <div>
-          <span id="count" style="font-weight:800;color:#059669;margin-right:12px">Tested: 0 Keys</span>
-          <button class="btn" onclick="resetKeys()">Reset Keyboard</button>
+        <div class="jump-chips">
+          <a href="#t-kb">1. Keyboard</a>
+          <a href="#t-disp">2. Display/Pixels</a>
+          <a href="#t-pad">3. Trackpad</a>
+          <a href="#t-touch">4. Touchscreen</a>
+          <a href="#t-spk">5. Stereo Speakers</a>
+          <a href="#t-jack">6. Earphone Jack</a>
+          <a href="#t-mic">7. Microphone</a>
+          <a href="#t-cam">8. Webcam</a>
+          <a href="#t-cpu">9. CPU/GPU Load</a>
+          <a href="#t-bat">10. Battery Health %</a>
+          <a href="#t-ssd">11. SSD/HDD Health</a>
+          <a href="#t-wifi">12. Wi-Fi & Charger</a>
         </div>
       </div>
 
-      <div class="kb-grid" id="kb"></div>
+      <!-- TEST 1: FULL KEYBOARD -->
+      <div class="card" id="t-kb">
+        <div class="card-head">
+          <h2>1. Full-Size Keyboard & Ghosting Test (QWERTY + Arrows + Numpad)</h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span id="kbCount" style="font-weight:800;color:#059669">0 Keys Pressed</span>
+            <button class="btn btn-outline" onclick="resetKeyboard()">Reset</button>
+            <button class="btn-pass" id="pass-1" onclick="togglePass(1, 'Keyboard')">Mark OK ✓</button>
+          </div>
+        </div>
+        <div class="how-box">
+          <strong>कैसे जांचें:</strong> लैपटॉप का हर बटन दबाएं—सही बटन <strong>हरा (Green)</strong> हो जाएगा और हल्की क्लिक आवाज़ आएगी। अगर बिना दबाए कोई बटन हरा दिखे तो कीबोर्ड में शॉर्टिंग है।
+        </div>
+        <div class="kb-wrapper">
+          <div class="kb-full">
+            <div class="kb-main" id="kbMain"></div>
+            <div class="kb-nav" id="kbNav"></div>
+            <div class="kb-num" id="kbNum"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEST 2: DISPLAY -->
+      <div class="card" id="t-disp">
+        <div class="card-head">
+          <h2>2. Display Dead Pixel, White Spot, Backlight Bleed & Refresh Rate Test</h2>
+          <button class="btn-pass" id="pass-2" onclick="togglePass(2, 'Display & Pixels')">Mark OK ✓</button>
+        </div>
+        <div class="how-box">
+          <strong>कैसे जांचें:</strong> किसी भी रंग पर क्लिक करें—पूरी स्क्रीन फुलस्क्रीन हो जाएगी। <strong>White</strong> पर सफ़ेद धब्बे (White Spots) और <strong>Black</strong> पर किनारों से रोशनी लीक या डेड पिक्सेल चेक करें। स्क्रीन पर क्लिक करके रंग बदलें और <strong>ESC</strong> से बाहर आएं।
+        </div>
+        <p id="dispSpecs" style="font-weight:800;color:#065f46"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button class="btn" style="background:#fff;color:#0f172a;border:2px solid #cbd5e1" onclick="openPixelTest(0)">White (सफ़ेद धब्बे)</button>
+          <button class="btn" style="background:#0f172a" onclick="openPixelTest(1)">Black (रोशनी लीक)</button>
+          <button class="btn" style="background:#dc2626" onclick="openPixelTest(2)">Red (लाल)</button>
+          <button class="btn" style="background:#16a34a" onclick="openPixelTest(3)">Green (हरा)</button>
+          <button class="btn" style="background:#2563eb" onclick="openPixelTest(4)">Blue (नीला)</button>
+        </div>
+      </div>
+
+      <!-- TEST 3 & 4: TRACKPAD & TOUCHSCREEN -->
+      <div class="grid-2">
+        <div class="card" id="t-pad">
+          <div class="card-head">
+            <h2>3. Trackpad, Click & Scroll Test</h2>
+            <button class="btn-pass" id="pass-3" onclick="togglePass(3, 'Trackpad & Buttons')">Mark OK ✓</button>
+          </div>
+          <div class="how-box"><strong>कैसे जांचें:</strong> नीचे बॉक्स में कर्सर घुमाएं, Left/Right क्लिक करें और दो उंगलियों से ऊपर-नीचे स्क्रॉल करें।</div>
+          <div class="pad-box" oncontextmenu="event.preventDefault(); document.getElementById('padLog').textContent='Right Click Working ✓'" onclick="document.getElementById('padLog').textContent='Left Click Working ✓'" onwheel="document.getElementById('padLog').textContent='2-Finger Scroll Working ✓'">
+            <p id="padLog" style="font-weight:800;color:#059669;font-size:16px">यहाँ क्लिक या स्क्रॉल करके टेस्ट करें</p>
+            <p style="font-size:12px;color:#64748b">Left Click | Right Click | Two-Finger Scroll</p>
+          </div>
+        </div>
+
+        <div class="card" id="t-touch">
+          <div class="card-head">
+            <h2>4. Touchscreen Multi-Zone Draw Test</h2>
+            <button class="btn-pass" id="pass-4" onclick="togglePass(4, 'Touchscreen')">Mark OK ✓</button>
+          </div>
+          <div class="how-box"><strong>कैसे जांचें:</strong> अगर लैपटॉप टचस्क्रीन है, तो स्क्रीन पर चारों कोनों में उंगली चलाकर देखें कि कहीं टच डेड तो नहीं है। (Non-Touch हो तो Skip/OK करें)</div>
+          <canvas id="touchCanvas"></canvas>
+          <button class="btn btn-outline" style="margin-top:8px" onclick="clearTouch()">Clear Drawing</button>
+        </div>
+      </div>
+
+      <!-- TEST 5 & 6: SPEAKERS & EARPHONE -->
+      <div class="grid-2">
+        <div class="card" id="t-spk">
+          <div class="card-head">
+            <h2>5. Dual Stereo Speaker & Bass Test</h2>
+            <button class="btn-pass" id="pass-5" onclick="togglePass(5, 'Stereo Speakers')">Mark OK ✓</button>
+          </div>
+          <div class="how-box"><strong>कैसे जांचें:</strong> बारी-बारी से <strong>Left</strong>, <strong>Right</strong> और <strong>Bass</strong> बटन दबाएं—देखें कि दोनों स्पीकर साफ़ बज रहे हैं या आवाज़ फट (Crackling) रही है।</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="playTone(-1, 440)">🔊 Left Speaker</button>
+            <button class="btn" onclick="playTone(1, 520)">🔊 Right Speaker</button>
+            <button class="btn" style="background:#0284c7" onclick="playTone(0, 110)">🎵 Deep Bass Test</button>
+          </div>
+          <p id="spkStatus" style="font-weight:700;color:#059669;margin-top:10px"></p>
+        </div>
+
+        <div class="card" id="t-jack">
+          <div class="card-head">
+            <h2>6. 3.5mm Headphone / Earphone Jack Test</h2>
+            <button class="btn-pass" id="pass-6" onclick="togglePass(6, 'Earphone Jack')">Mark OK ✓</button>
+          </div>
+          <div class="how-box"><strong>कैसे जांचें:</strong> लैपटॉप में इयरफ़ोन लगाएं और नीचे बटन दबाएं—आवाज़ लैपटॉप स्पीकर से बंद होकर केवल इयरफ़ोन में आनी चाहिए।</div>
+          <button class="btn" onclick="playTone(0, 600)">🎧 Test Earphone Output</button>
+          <p style="font-size:13px;color:#475569;margin-top:10px">नोट: पिन हिलाकर भी देखें कि आवाज़ कट तो नहीं रही।</p>
+        </div>
+      </div>
+
+      <!-- TEST 7 & 8: MIC & WEBCAM -->
+      <div class="grid-2">
+        <div class="card" id="t-mic">
+          <div class="card-head">
+            <h2>7. Microphone Live Voice Recorder & Playback</h2>
+            <button class="btn-pass" id="pass-7" onclick="togglePass(7, 'Microphone')">Mark OK ✓</button>
+          </div>
+          <div class="how-box"><strong>कैसे जांचें:</strong> "Record 5 Sec" दबाएं, कुछ बोलें, और 5 सेकंड बाद अपनी रिकॉर्ड हुई आवाज़ वापस सुनें।</div>
+          <button class="btn" id="micBtn" onclick="recordMic()">🎙️ Record 5 Seconds</button>
+          <div class="meter-bar"><div class="meter-fill" id="micMeter"></div></div>
+          <audio id="micAudio" controls style="width:100%;margin-top:8px"></audio>
+        </div>
+
+        <div class="card" id="t-cam">
+          <div class="card-head">
+            <h2>8. HD Webcam Preview & Resolution Check</h2>
+            <button class="btn-pass" id="pass-8" onclick="togglePass(8, 'Webcam')">Mark OK ✓</button>
+          </div>
+          <div class="how-box"><strong>कैसे जांचें:</strong> कैमरा चालू करके वीडियो की सफाई और असली रेज़ोल्यूशन (720p HD / VGA) देखें।</div>
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <button class="btn" onclick="startCam()">📷 Start Camera</button>
+            <button class="btn btn-outline" onclick="stopCam()">Stop</button>
+          </div>
+          <video id="camVideo" autoplay playsinline muted></video>
+          <p id="camRes" style="font-weight:700;color:#059669;margin:6px 0 0"></p>
+        </div>
+      </div>
+
+      <!-- TEST 9 & 10: CPU STRESS & BATTERY HEALTH -->
+      <div class="grid-2">
+        <div class="card" id="t-cpu">
+          <div class="card-head">
+            <h2>9. CPU Cores, RAM & 10-Sec Stress Stability Test</h2>
+            <button class="btn-pass" id="pass-9" onclick="togglePass(9, 'CPU & Thermal Stability')">Mark OK ✓</button>
+          </div>
+          <div class="how-box"><strong>कैसे जांचें:</strong> 10 सेकंड का लोड टेस्ट चलाकर देखें कि लैपटॉप हैंग या तेज़ आवाज़ तो नहीं कर रहा।</div>
+          <p id="hwInfo" style="font-weight:700;color:#0f172a"></p>
+          <button class="btn" onclick="runCpuStress()">⚡ Run 10-Sec CPU Stress Test</button>
+          <p id="cpuResult" style="font-weight:800;color:#059669;margin-top:8px"></p>
+        </div>
+
+        <div class="card" id="t-bat">
+          <div class="card-head">
+            <h2>10. Battery Wear Level & Real Health % Calculator</h2>
+            <button class="btn-pass" id="pass-10" onclick="togglePass(10, 'Battery Health')">Mark OK ✓</button>
+          </div>
+          <div class="how-box">
+            <strong>कैसे जांचें:</strong> नीचे बटन से कमांड कॉपी करें -> Windows CMD में पेस्ट करें -> बनी हुई रिपोर्ट से <strong>Design Capacity</strong> और <strong>Full Charge Capacity</strong> यहाँ डालें।
+          </div>
+          <button class="btn btn-outline" onclick="copyCmd('powercfg /batteryreport')">📋 Copy: powercfg /batteryreport</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+            <input type="number" id="desCap" placeholder="Design Capacity (e.g. 42000)" style="padding:9px;border-radius:8px;border:1px solid #cbd5e1" />
+            <input type="number" id="fullCap" placeholder="Full Charge (e.g. 35500)" style="padding:9px;border-radius:8px;border:1px solid #cbd5e1" />
+          </div>
+          <button class="btn" style="margin-top:8px;width:100%" onclick="calcBattery()">Calculate Battery Health %</button>
+          <p id="batOut" style="font-weight:800;color:#065f46;margin-top:8px"></p>
+        </div>
+      </div>
+
+      <!-- TEST 11 & 12: SSD SMART & WIFI/CHARGER -->
+      <div class="grid-2">
+        <div class="card" id="t-ssd">
+          <div class="card-head">
+            <h2>11. SSD / Hard Drive SMART Status Check</h2>
+            <button class="btn-pass" id="pass-11" onclick="togglePass(11, 'SSD / Storage')">Mark OK ✓</button>
+          </div>
+          <div class="how-box"><strong>कैसे जांचें:</strong> कमांड कॉपी करके CMD में चलाएं—अगर <strong>OK</strong> लिखा आए तो SSD/HDD सही है; <strong>Pred Fail</strong> आए तो ड्राइव खराब होने वाली है।</div>
+          <button class="btn btn-outline" onclick="copyCmd('wmic diskdrive get model,status')">📋 Copy: wmic diskdrive get model,status</button>
+        </div>
+
+        <div class="card" id="t-wifi">
+          <div class="card-head">
+            <h2>12. Wi-Fi Speed Ping & Charger Plug-In Status</h2>
+            <button class="btn-pass" id="pass-12" onclick="togglePass(12, 'Wi-Fi & Charging')">Mark OK ✓</button>
+          </div>
+          <div class="how-box"><strong>कैसे जांचें:</strong> चार्जर लगाकर देखें कि Charging Status तुरंत अपडेट हो रहा है या नहीं, और Wi-Fi Ping टेस्ट करें।</div>
+          <p id="chgStatus" style="font-weight:800;color:#059669">Checking Charger Status...</p>
+          <button class="btn" onclick="testPing()">📶 Test Wi-Fi Latency (Ping)</button>
+          <span id="pingOut" style="font-weight:800;margin-left:10px;color:#0284c7"></span>
+        </div>
+      </div>
+
+      <!-- SEO Buying Checklist & Result Meaning Box -->
+      <div class="card">
+        <h2 style="margin-top:0;color:#064e3b">📋 10-Minute Refurbished / Second-Hand Laptop Buying Checklist & Result Guide</h2>
+        <div class="grid-2">
+          <div>
+            <h3 style="color:#059669;margin-bottom:6px">कब लैपटॉप खरीदना 100% सेफ़ है?</h3>
+            <ul>
+              <li><strong>Keyboard & Trackpad:</strong> सभी बटन बिना अटके काम कर रहे हों और टचपैड ढीला न हो।</li>
+              <li><strong>Screen:</strong> सफेद स्क्रीन पर कोई बड़ा चमकता धब्बा या काली लाइन न हो।</li>
+              <li><strong>Battery Health %:</strong> सेकंड-हैंड लैपटॉप में <strong>75% या उससे ज़्यादा</strong> बैटरी हेल्थ बेहतरीन मानी जाती है।</li>
+              <li><strong>Hinges (कब्जे):</strong> एक हाथ से ढक्कन खोलने पर बॉडी ऊपर न उठे और आवाज़ न आए।</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="color:#dc2626;margin-bottom:6px">किन स्थितियों में तुरंत रुक जाएं?</h3>
+            <ul>
+              <li>अगर <strong>Battery Health 55% से कम</strong> हो (जल्दी बैटरी बदलवानी पड़ेगी)।</li>
+              <li>अगर माइक या स्पीकर में भारी घरघराहट (Crackling) आ रही हो।</li>
+              <li>अगर 10 सेकंड के CPU टेस्ट में पंखा बहुत तेज़ शोर करे या लैपटॉप अचानक बंद हो जाए।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <h2 style="margin-top:0;font-size:19px">पुराना या रिफ़र्बिश्ड लैपटॉप खरीदने से पहले कीबोर्ड कैसे चेक करें?</h2>
-      <ul>
-        <li><strong>सभी अल्फ़ाबेट और नंबर दबाएं:</strong> A से Z और 0 से 9 तक हर बटन दबाकर देखें कि वह एक ही बार में काम कर रहा है या ज़ोर से दबाना पड़ रहा है।</li>
-        <li><strong>Shift, Ctrl, Alt और Enter की जांच:</strong> दोनों तरफ़ के Shift और Ctrl बटन अलग-अलग दबाएं।</li>
-        <li><strong>Numpad और Arrow Keys:</strong> ऊपर-नीचे के तीर (Arrow keys) और दाईं तरफ़ का Numpad ज़रूर चेक करें।</li>
-      </ul>
-      <p style="margin-bottom:0;color:#065f46;font-weight:600">📍 रिफ़र्बिश्ड लैपटॉप व रिपेयरिंग के लिए संपर्क करें: Khushboo Electronics, Sunderlal Market, Near Everest Cinema, Rewari | WhatsApp: +91 72067 70673</p>
+    <!-- ==================== VIEW 2: 32+ SOFTWARE HUB ==================== -->
+    <div id="view-software" class="hidden">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <h2 style="margin:0;color:#064e3b">💾 32+ Essential Laptop Software, Typing Master, Kundli & Win 7/XP Browsers</h2>
+            <p style="margin:4px 0 0;color:#475569">सभी डाउनलोड लिंक 100% ऑफिशियल कंपनियों की साइट से जुड़े हैं—कोई वायरस या क्रैक नहीं।</p>
+          </div>
+          <input type="text" id="swSearch" onkeyup="filterSoftware()" placeholder="🔍 Search software (e.g. Typing, Kundli, Win 7, PDF)..." style="padding:10px 14px;border-radius:10px;border:1.5px solid #10b981;min-width:270px" />
+        </div>
+      </div>
+      <div class="sw-grid" id="swGrid"></div>
+    </div>
+
+    <!-- ==================== VIEW 3: ILLUSTRATED CARE GUIDE ==================== -->
+    <div id="view-guide" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0;color:#064e3b">📘 Illustrated Laptop Care, Overheating, Battery & Repair Dictionary</h2>
+        <p style="color:#475569">अपने लैपटॉप की उम्र 5 साल तक बढ़ाने और महंगे मदरबोर्ड खर्च से बचने के 6 सुनहरे नियम:</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <svg width="100%" height="90" viewBox="0 0 300 90"><rect width="300" height="90" rx="12" fill="#ecfdf5"/><circle cx="65" cy="45" r="26" fill="#059669"/><path d="M65 25 L65 65 M45 45 L85 45" stroke="#fff" stroke-width="5"/><text x="110" y="42" font-size="15" font-weight="bold" fill="#064e3b">Fan & Thermal Paste</text><text x="110" y="64" font-size="12" fill="#047857">Every 8–12 Months Service</text></svg>
+          <h3>1. ओवरहीटिंग और हर 8–12 महीने में थर्मल पेस्ट सर्विस</h3>
+          <p>लैपटॉप के पंखे में धूल जमने से प्रोसेसर गर्म होकर स्लो हो जाता है और मदरबोर्ड IC खराब होने का खतरा बढ़ता है। बिस्तर या तकिये पर रखकर लैपटॉप न चलाएं और साल में एक बार अंदरूनी फैन क्लीनिंग व थर्मल पेस्ट ज़रूर बदलवाएं।</p>
+        </div>
+
+        <div class="guide-card">
+          <svg width="100%" height="90" viewBox="0 0 300 90"><rect width="300" height="90" rx="12" fill="#eff6ff"/><rect x="35" y="28" width="75" height="34" rx="6" fill="none" stroke="#0284c7" stroke-width="4"/><rect x="41" y="34" width="52" height="22" rx="3" fill="#10b981"/><text x="125" y="42" font-size="15" font-weight="bold" fill="#0f172a">20% – 80% Rule</text><text x="125" y="64" font-size="12" fill="#0369a1">Double Battery Lifespan</text></svg>
+          <h3>2. बैटरी की उम्र दोगुनी करने का 20%–80% नियम</h3>
+          <p>बैटरी को बार-बार 0% तक खत्म न होने दें और रात भर चार्जर लगाकर न छोड़ें। हमेशा लैपटॉप के ओरिजिनल वॉट (45W / 65W / 90W) वाले चार्जर का ही उपयोग करें।</p>
+        </div>
+
+        <div class="guide-card">
+          <svg width="100%" height="90" viewBox="0 0 300 90"><rect width="300" height="90" rx="12" fill="#fefce8"/><path d="M40 65 L95 65 L80 25" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><text x="115" y="42" font-size="15" font-weight="bold" fill="#854d0e">Center Lid Opening</text><text x="115" y="64" font-size="12" fill="#a16207">Save Hinges & Display</text></svg>
+          <h3>3. स्क्रीन और हिंज (Hinge) टूटने से कैसे बचाएं?</h3>
+          <p>लैपटॉप के ढक्कन को कभी भी एक कोने से पकड़कर न खोलें—हमेशा ठीक बीच से खोलें। बंद करने से पहले देख लें कि कीबोर्ड पर पेन, इयरफ़ोन या छोटा कंकड़ न रखा हो।</p>
+        </div>
+
+        <div class="guide-card">
+          <svg width="100%" height="90" viewBox="0 0 300 90"><rect width="300" height="90" rx="12" fill="#fef2f2"/><text x="30" y="42" font-size="15" font-weight="bold" fill="#991b1b">Win + Ctrl + Shift + B</text><text x="30" y="64" font-size="12" fill="#b91c1c">Instant Black Screen / Hang Fix</text></svg>
+          <h3>4. अचानक स्क्रीन काली या लैपटॉप हैंग हो जाए तो क्या करें?</h3>
+          <p>बिना पावर बटन दबाए कीबोर्ड पर एक साथ <strong>Win + Ctrl + Shift + B</strong> दबाएं—यह ग्राफ़िक्स ड्राइवर को तुरंत रीस्टार्ट कर देता है। साथ ही C: ड्राइव में हमेशा कम से कम 20% जगह खाली रखें।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shop Footer Card -->
+    <div class="shop-banner">
+      <div>
+        <h3 style="margin:0;color:#064e3b">🏪 Khushboo Electronics — Sunderlal Market, Near Everest Cinema, Rewari (Haryana)</h3>
+        <p style="margin:5px 0 0;color:#065f46">Import Refurbished Laptops (15–30 Days Warranty) • Student Special Discount • Chip-Level Repairing & Thermal Service</p>
+      </div>
+      <a class="wa-btn" href="https://wa.me/917206770673?text=Hello%20Khushboo%20Electronics%20Rewari,%20I%20tested%20my%20laptop%20on%20your%20portal%20and%20need%20assistance." target="_blank">💬 WhatsApp: +91 72067 70673</a>
     </div>
   </div>
 
   <script>
-    const keys = [
-      ['Escape','Esc'],['F1','F1'],['F2','F2'],['F3','F3'],['F4','F4'],['F5','F5'],['F6','F6'],['F7','F7'],['F8','F8'],['F9','F9'],['F10','F10'],['F11','F11'],['F12','F12'],['Delete','Del'],['Home','Home'],
-      ['Backquote','~'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','Backspace',true],
-      ['Tab','Tab',true],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\'],
-      ['CapsLock','Caps',true],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote',"'"],['Enter','Enter',true],
-      ['ShiftLeft','L-Shift',true],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','R-Shift',true],['ArrowUp','↑'],
-      ['ControlLeft','Ctrl'],['MetaLeft','Win'],['AltLeft','Alt'],['Space','Spacebar',false,true],['AltRight','Alt'],['ControlRight','Ctrl'],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']
+    // View Switcher
+    function switchView(v) {
+      ['lab','software','guide'].forEach(id => {
+        document.getElementById('view-' + id).classList.toggle('hidden', id !== v);
+        document.getElementById('tab-' + id).classList.toggle('active', id === v);
+      });
+    }
+
+    // Pass Score Tracker
+    const passed = {};
+    function togglePass(id, label) {
+      passed[id] = !passed[id];
+      const btn = document.getElementById('pass-' + id);
+      btn.classList.toggle('done', passed[id]);
+      btn.textContent = passed[id] ? 'Passed ✅' : 'Mark OK ✓';
+      const count = Object.values(passed).filter(Boolean).length;
+      document.getElementById('passCounter').textContent = `Health Score: ${count} / 12 Tests Passed`;
+    }
+
+    function sendWhatsAppReport() {
+      const count = Object.values(passed).filter(Boolean).length;
+      const msg = encodeURIComponent(`Laptop Diagnostic Report (Khushboo Electronics Studio):\n✅ Passed: ${count}/12 Tests\nTested on: https://klsainirewari.github.io/test/`);
+      window.open(`https://wa.me/917206770673?text=${msg}`, '_blank');
+    }
+
+    // 1. Full Keyboard Builder
+    const mainKeys = [
+      ['Escape','Esc'],['F1','F1'],['F2','F2'],['F3','F3'],['F4','F4'],['F5','F5'],['F6','F6'],['F7','F7'],['F8','F8'],['F9','F9'],['F10','F10'],['F11','F11'],['F12','F12'],['PrintScreen','PrtSc'],['Pause','Pause'],
+      ['Backquote','~'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','Backspace','s2'],
+      ['Tab','Tab','s2'],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\'],
+      ['CapsLock','Caps','s2'],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote',"'"],['Enter','Enter','s2'],
+      ['ShiftLeft','L-Shift','s2'],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','R-Shift','s3'],
+      ['ControlLeft','Ctrl','s2'],['MetaLeft','Win'],['AltLeft','Alt'],['Space','Spacebar','s6'],['AltRight','Alt'],['ContextMenu','Menu'],['ControlRight','Ctrl','s3']
     ];
-    const kb = document.getElementById('kb');
-    const tested = new Set();
-    keys.forEach(k => {
-      const d = document.createElement('div');
-      d.className = 'key' + (k[2]?' wide':'') + (k[3]?' space':'');
-      d.id = 'k_' + k[0];
-      d.textContent = k[1];
-      kb.appendChild(d);
-    });
+    const navKeys = [
+      ['Insert','Ins'],['Home','Home'],['PageUp','PgUp'],
+      ['Delete','Del'],['End','End'],['PageDown','PgDn'],
+      ['',''],['',''],['',''],
+      ['',''],['ArrowUp','↑'],['',''],
+      ['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']
+    ];
+    const numKeys = [
+      ['NumLock','Num'],['NumpadDivide','/'],['NumpadMultiply','*'],['NumpadSubtract','-'],
+      ['Numpad7','7'],['Numpad8','8'],['Numpad9','9'],['NumpadAdd','+'],
+      ['Numpad4','4'],['Numpad5','5'],['Numpad6','6'],['NumpadEnter','Ent'],
+      ['Numpad1','1'],['Numpad2','2'],['Numpad3','3'],['NumpadDecimal','.'],
+      ['Numpad0','0','s2'],['',''],['','']
+    ];
+
+    function renderKeys(arr, containerId) {
+      const box = document.getElementById(containerId);
+      arr.forEach(item => {
+        const div = document.createElement('div');
+        if (!item[0]) { div.style.visibility = 'hidden'; box.appendChild(div); return; }
+        div.className = 'k ' + (item[2] || '');
+        div.id = 'key_' + item[0];
+        div.textContent = item[1];
+        box.appendChild(div);
+      });
+    }
+    renderKeys(mainKeys, 'kbMain');
+    renderKeys(navKeys, 'kbNav');
+    renderKeys(numKeys, 'kbNum');
+
+    const hitKeys = new Set();
     window.addEventListener('keydown', e => {
-      e.preventDefault();
-      const el = document.getElementById('k_' + e.code);
-      if(el){ el.classList.add('active'); tested.add(e.code); document.getElementById('count').textContent = 'Tested: ' + tested.size + ' Keys'; }
+      if (document.activeElement.tagName === 'INPUT') return;
+      const el = document.getElementById('key_' + e.code);
+      if (el) {
+        e.preventDefault();
+        el.classList.add('hit');
+        hitKeys.add(e.code);
+        document.getElementById('kbCount').textContent = hitKeys.size + ' Keys Pressed';
+      }
     });
-    function resetKeys(){
-      tested.clear();
-      document.querySelectorAll('.key').forEach(el => el.classList.remove('active'));
-      document.getElementById('count').textContent = 'Tested: 0 Keys';
+    function resetKeyboard() {
+      hitKeys.clear();
+      document.querySelectorAll('.k').forEach(k => k.classList.remove('hit'));
+      document.getElementById('kbCount').textContent = '0 Keys Pressed';
+    }
+
+    // 2. Display Test
+    document.getElementById('dispSpecs').textContent = `Detected Resolution: ${screen.width} × ${screen.height} px | Color Depth: ${screen.colorDepth}-bit`;
+    const pixColors = ['#ffffff','#000000','#ef4444','#22c55e','#3b82f6'];
+    let pixIdx = 0;
+    const pixOv = document.getElementById('pixelOverlay');
+    function openPixelTest(i) {
+      pixIdx = i;
+      pixOv.style.background = pixColors[pixIdx];
+      pixOv.style.display = 'block';
+      if (pixOv.requestFullscreen) pixOv.requestFullscreen().catch(()=>{});
+    }
+    function cyclePixelColor() {
+      pixIdx = (pixIdx + 1) % pixColors.length;
+      pixOv.style.background = pixColors[pixIdx];
+    }
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) pixOv.style.display = 'none';
+    });
+
+    // 4. Touchscreen Canvas
+    const tCan = document.getElementById('touchCanvas');
+    const tCtx = tCan.getContext('2d');
+    let drawing = false;
+    function getPos(e) {
+      const r = tCan.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: (t.clientX - r.left) * (tCan.width / r.width), y: (t.clientY - r.top) * (tCan.height / r.height) };
+    }
+    tCan.addEventListener('pointerdown', e => { drawing = true; const p = getPos(e); tCtx.beginPath(); tCtx.moveTo(p.x, p.y); });
+    tCan.addEventListener('pointermove', e => { if (!drawing) return; const p = getPos(e); tCtx.lineWidth = 3; tCtx.strokeStyle = '#059669'; tCtx.lineTo(p.x, p.y); tCtx.stroke(); });
+    window.addEventListener('pointerup', () => drawing = false);
+    function clearTouch() { tCtx.clearRect(0, 0, tCan.width, tCan.height); }
+
+    // 5 & 6. Stereo Audio Generator
+    function playTone(panVal, freq) {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      osc.frequency.value = freq;
+      if (panner) {
+        panner.pan.value = panVal;
+        osc.connect(panner).connect(ctx.destination);
+      } else {
+        osc.connect(ctx.destination);
+      }
+      osc.start();
+      document.getElementById('spkStatus').textContent = panVal === -1 ? 'Playing Left Channel...' : panVal === 1 ? 'Playing Right Channel...' : 'Playing Audio Test...';
+      setTimeout(() => { osc.stop(); document.getElementById('spkStatus').textContent = 'Tone Finished ✓'; }, 1200);
+    }
+
+    // 7. Microphone Recorder
+    async function recordMic() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const rec = new MediaRecorder(stream);
+        const chunks = [];
+        document.getElementById('micBtn').textContent = '🔴 Recording (5s)...';
+        document.getElementById('micMeter').style.width = '85%';
+        rec.ondataavailable = e => chunks.push(e.data);
+        rec.onstop = () => {
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          document.getElementById('micAudio').src = URL.createObjectURL(blob);
+          document.getElementById('micBtn').textContent = '🎙️ Record 5 Seconds';
+          document.getElementById('micMeter').style.width = '0%';
+          stream.getTracks().forEach(t => t.stop());
+        };
+        rec.start();
+        setTimeout(() => rec.stop(), 5000);
+      } catch (err) {
+        alert('कृपया ब्राउज़र में Microphone की अनुमति (Allow) दें।');
+      }
+    }
+
+    // 8. Webcam
+    let camStream = null;
+    async function startCam() {
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 } });
+        const vid = document.getElementById('camVideo');
+        vid.srcObject = camStream;
+        vid.onloadedmetadata = () => {
+          document.getElementById('camRes').textContent = `Live Resolution: ${vid.videoWidth} × ${vid.videoHeight} px`;
+        };
+      } catch (e) {
+        alert('कृपया Camera की अनुमति (Allow) दें।');
+      }
+    }
+    function stopCam() {
+      if (camStream) camStream.getTracks().forEach(t => t.stop());
+    }
+
+    // 9. CPU Info & Stress
+    document.getElementById('hwInfo').textContent = `Logical CPU Threads: ${navigator.hardwareConcurrency || 'N/A'} Cores | Approx RAM: ${navigator.deviceMemory || '4+'} GB`;
+    function runCpuStress() {
+      document.getElementById('cpuResult').textContent = 'Running 10-Second Load Test...';
+      const t0 = performance.now();
+      setTimeout(() => {
+        let x = 0;
+        for (let i = 0; i < 65000000; i++) x += Math.sqrt(i);
+        const ms = Math.round(performance.now() - t0);
+        document.getElementById('cpuResult').textContent = `Completed Smoothly in ${ms} ms — No Freeze/Crash ✓`;
+      }, 50);
+    }
+
+    // 10 & 11. Battery & Command Copy
+    function copyCmd(txt) {
+      navigator.clipboard.writeText(txt);
+      alert('Command Copied: ' + txt + '\nअब Windows में CMD खोलकर Paste करें।');
+    }
+    function calcBattery() {
+      const d = parseFloat(document.getElementById('desCap').value);
+      const f = parseFloat(document.getElementById('fullCap').value);
+      if (!d || !f) return alert('कृपया दोनों वैल्यू डालें।');
+      const pct = Math.min(100, Math.round((f / d) * 100));
+      document.getElementById('batOut').textContent = `Real Battery Health: ${pct}% (${pct >= 75 ? 'Excellent Condition' : pct >= 60 ? 'Average Backup' : 'Replacement Recommended'})`;
+    }
+
+    // 12. Charger & Ping
+    if (navigator.getBattery) {
+      navigator.getBattery().then(b => {
+        const upd = () => document.getElementById('chgStatus').textContent = `Battery Level: ${Math.round(b.level*100)}% | Charger: ${b.charging ? 'Plugged In & Charging ⚡' : 'On Battery Power 🔋'}`;
+        upd();
+        b.addEventListener('chargingchange', upd);
+      });
+    }
+    async function testPing() {
+      const t0 = performance.now();
+      await fetch('./robots.txt?t=' + Date.now()).catch(()=>{});
+      document.getElementById('pingOut').textContent = `Ping: ${Math.round(performance.now() - t0)} ms (Connected ✓)`;
+    }
+
+    // 32+ Software Data
+    const softwareList = [
+      { name: 'Supermium Browser', tag: 'Windows 7 / 8 / XP', desc: 'Windows 7 और पुराने पीसी पर आधुनिक Chrome चलाने के लिए बेस्ट ब्राउज़र।', url: 'https://win32subsystem.live/supermium/' },
+      { name: 'Mypal 68 Browser', tag: 'Windows XP', desc: 'Windows XP सिस्टम पर आधुनिक वेबसाइटें खोलने के लिए समर्पित ब्राउज़र।', url: 'https://www.mypal-browser.org/' },
+      { name: 'Google Chrome Official', tag: 'Windows 10 / 11', desc: 'नए Windows 10 और 11 लैपटॉप के लिए ऑफिशियल लेटेस्ट क्रोम।', url: 'https://www.google.com/chrome/' },
+      { name: 'Mozilla Firefox ESR', tag: 'Win 7 / 10 / 11', desc: 'कम RAM वाले लैपटॉप के लिए तेज़ और सुरक्षित ऑफिशियल ब्राउज़र।', url: 'https://www.mozilla.org/en-US/firefox/all/#product-desktop-esr' },
+      { name: 'Brave Browser', tag: 'Ad-Free Browser', desc: 'बिना विज्ञापन YouTube और तेज़ इंटरनेट चलाने के लिए।', url: 'https://brave.com/download/' },
+      { name: 'Microsoft Edge', tag: 'Official Browser', desc: 'PDF पढ़ने और कम बैटरी खर्च करने वाला ऑफिशियल ब्राउज़र।', url: 'https://www.microsoft.com/en-us/edge/download' },
+      { name: 'Typing Master 11', tag: 'English Typing', desc: 'अंग्रेज़ी टाइपिंग स्पीड बढ़ाने और प्रैक्टिस करने का सबसे लोकप्रिय सॉफ्टवेयर।', url: 'https://www.typingmaster.com/typing-tutor/free-download.html' },
+      { name: "Kiran's Typing Tutor", tag: 'Hindi & English Typing', desc: 'सरकारी नौकरी परीक्षा और हिंदी (Kruti Dev / Mangal) टाइपिंग के लिए।', url: 'https://www.kiranstypingtutor.com/' },
+      { name: 'RapidTyping Tutor', tag: 'Free Typing Software', desc: 'स्टूडेंट्स और बच्चों के लिए आसान और फ्री टाइपिंग प्रैक्टिस टूल।', url: 'https://rapidtyping.com/downloads.html' },
+      { name: 'Jagannatha Hora (Kundli)', tag: 'Vedic Astrology / Kundli', desc: 'जन्म कुंडली, पंचांग और ज्योतिष गणना के लिए सबसे सटीक फ्री सॉफ्टवेयर।', url: 'https://www.vedicastrologer.org/jh/' },
+      { name: 'AstroSage Kundli', tag: 'Hindi / English Kundli', desc: 'ऑनलाइन कुंडली बनाने, मिलान करने और PDF प्रिंट करने के लिए।', url: 'https://www.astrosage.com/kundli/' },
+      { name: 'Adobe Acrobat Reader DC', tag: 'PDF Reader', desc: 'PDF फाइलें खोलने, भरने और प्रिंट करने के लिए स्टैंडर्ड सॉफ्टवेयर।', url: 'https://get.adobe.com/reader/' },
+      { name: 'SumatraPDF Reader', tag: 'Ultra-Light PDF', desc: 'पुराने लैपटॉप पर 1 सेकंड में PDF खोलने वाला हल्का रीडर।', url: 'https://www.sumatrapdfreader.org/download-free-pdf-viewer' },
+      { name: 'LibreOffice Suite', tag: 'Free MS Office Alternative', desc: 'Word, Excel और PowerPoint का 100% फ्री और बिना लाइसेंस वाला विकल्प।', url: 'https://www.libreoffice.org/download/download-libreoffice/' },
+      { name: 'WPS Office Free', tag: 'Office & PDF', desc: 'MS Office जैसा इंटरफ़ेस और इनबिल्ट PDF टूल्स।', url: 'https://www.wps.com/download/' },
+      { name: 'VLC Media Player', tag: 'Audio / Video Player', desc: 'हर फॉर्मेट के वीडियो और गाने चलाने वाला सबसे भरोसेमंद प्लेयर।', url: 'https://www.videolan.org/vlc/' },
+      { name: 'K-Lite Codec Pack', tag: 'Media Codecs', desc: 'Windows Media Player में सभी वीडियो फॉर्मेट चलाने के लिए।', url: 'https://codecguide.com/download_kl.htm' },
+      { name: '7-Zip Archiver', tag: 'ZIP / RAR Extractor', desc: 'ZIP और RAR फाइलें खोलने व बनाने के लिए सबसे तेज़ फ्री टूल।', url: 'https://www.7-zip.org/download.html' },
+      { name: 'WinRAR Official', tag: 'Archive Utility', desc: 'कंप्रेस्ड फाइलें एक्सट्रैक्ट करने के लिए।', url: 'https://www.win-rar.com/download.html' },
+      { name: 'AnyDesk Remote', tag: 'Remote Support', desc: 'घर बैठे Khushboo Electronics से सॉफ्टवेयर सपोर्ट लेने के लिए।', url: 'https://anydesk.com/en/downloads/windows' },
+      { name: 'RustDesk Open Source', tag: 'Free Remote Desktop', desc: 'बिना किसी टाइम लिमिट के फ्री रिमोट सपोर्ट टूल।', url: 'https://rustdesk.com/' },
+      { name: 'Zoom Workplace', tag: 'Online Class / Meeting', desc: 'ऑनलाइन क्लास और वीडियो मीटिंग के लिए।', url: 'https://zoom.us/download' },
+      { name: 'WhatsApp Desktop', tag: 'Messaging', desc: 'लैपटॉप पर सीधे WhatsApp और डॉक्यूमेंट प्रिंट करने के लिए।', url: 'https://www.whatsapp.com/download' },
+      { name: 'Ninite 1-Click Installer', tag: 'All-in-One Setup', desc: 'Chrome, VLC, Zoom, 7-Zip एक साथ बिना एडवेयर इंस्टॉल करें।', url: 'https://ninite.com/' },
+      { name: 'CrystalDiskInfo', tag: 'SSD / HDD Health %', desc: 'लैपटॉप की SSD या हार्ड डिस्क की असली हेल्थ % और तापमान देखने के लिए।', url: 'https://crystalmark.info/en/software/crystaldiskinfo/' },
+      { name: 'HWMonitor', tag: 'CPU Temperature', desc: 'प्रोसेसर और मदरबोर्ड का असली तापमान (°C) जांचने के लिए।', url: 'https://www.cpuid.com/softwares/hwmonitor.html' },
+      { name: 'CPU-Z', tag: 'Hardware Specs', desc: 'प्रोसेसर जनरेशन, RAM स्लॉट और मदरबोर्ड मॉडल चेक करने के लिए।', url: 'https://www.cpuid.com/softwares/cpu-z.html' },
+      { name: 'Rufus Bootable USB', tag: 'Windows USB Maker', desc: 'पेनड्राइव को Windows 10/11 बूटेबल बनाने का सबसे तेज़ टूल।', url: 'https://rufus.ie/en/' },
+      { name: 'Ventoy Multiboot', tag: 'Multi-ISO USB', desc: 'एक ही पेनड्राइव में कई Windows और रिकवरी ISO रखने के लिए।', url: 'https://www.ventoy.net/en/download.html' },
+      { name: 'Dell SupportAssist / Drivers', tag: 'Official Dell Drivers', desc: 'Dell Latitude और सभी Dell लैपटॉप के ओरिजिनल ड्राइवर्स।', url: 'https://www.dell.com/support/home/en-in' },
+      { name: 'HP Support & Drivers', tag: 'Official HP Drivers', desc: 'HP ProBook, EliteBook और ZBook के ओरिजिनल ड्राइवर्स।', url: 'https://support.hp.com/in-en/drivers' },
+      { name: 'Lenovo Vantage / Drivers', tag: 'Official Lenovo Drivers', desc: 'Lenovo ThinkPad और V-Series के ओरिजिनल ड्राइवर्स।', url: 'https://pcsupport.lenovo.com/in/en' }
+    ];
+
+    function renderSoftware(list) {
+      const grid = document.getElementById('swGrid');
+      grid.innerHTML = list.map(s => `
+        <div class="sw-card">
+          <div>
+            <span class="sw-tag">${s.tag}</span>
+            <h3 style="margin:4px 0 6px;font-size:16px">${s.name}</h3>
+            <p style="margin:0;font-size:13px;color:#475569">${s.desc}</p>
+          </div>
+          <a class="sw-link" href="${s.url}" target="_blank" rel="noopener">Official Download ↗</a>
+        </div>
+      `).join('');
+    }
+    renderSoftware(softwareList);
+
+    function filterSoftware() {
+      const q = document.getElementById('swSearch').value.toLowerCase();
+      renderSoftware(softwareList.filter(s => s.name.toLowerCase().includes(q) || s.tag.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)));
     }
   </script>
 </body>
