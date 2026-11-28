@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laptop Display Dead Pixel, White Spot & Backlight Bleed Test | Khushboo Electronics</title>
+  <meta name="description" content="Free fullscreen laptop screen dead pixel test, white spot check, backlight bleed & refresh rate detector. Khushboo Electronics, Rewari." />
+  <link rel="canonical" href="https://klsainirewari.github.io/test/screen-test.html" />
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#f4f8f6;color:#0f172a;margin:0;padding:20px}
+    .wrap{max-width:1000px;margin:auto}
+    .nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:#fff;padding:14px 20px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.05);margin-bottom:20px}
+    .nav a{text-decoration:none;color:#065f46;font-weight:700;padding:8px 14px;border-radius:8px;background:#ecfdf5}
+    .card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,.06);margin-bottom:20px}
+    .colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+    .cbtn{padding:18px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.1)}
+    #overlay{display:none;position:fixed;inset:0;z-index:9999;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div id="overlay" onclick="nextColor()"></div>
+  <div class="wrap">
+    <div class="nav">
+      <div><strong>Khushboo Electronics — Rewari</strong> | Display Lab</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="./">🏠 All 12 Tests</a>
+        <a href="./keyboard-test.html">⌨️ Keyboard Test</a>
+        <a href="./software-hub.html">💾 32+ Software Hub</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1 style="margin-top:0;color:#064e3b">🖥️ Fullscreen Dead Pixel, White Spot & Backlight Bleed Test</h1>
+      <p style="color:#475569">नीचे किसी भी रंग पर क्लिक करें—पूरी स्क्रीन उस रंग की हो जाएगी। स्क्रीन पर क्लिक करते रहें रंग बदलने के लिए, और बाहर निकलने के लिए <strong>ESC</strong> दबाएं।</p>
+      <p id="res" style="font-weight:700;color:#059669"></p>
+      <div class="colors">
+        <button class="cbtn" style="background:#ffffff;border:2px solid #cbd5e1;color:#0f172a" onclick="startTest(0)">White (सफ़ेद धब्बे)</button>
+        <button class="cbtn" style="background:#000000;color:#fff" onclick="startTest(1)">Black (रोशनी लीक)</button>
+        <button class="cbtn" style="background:#ef4444;color:#fff" onclick="startTest(2)">Red (लाल)</button>
+        <button class="cbtn" style="background:#22c55e;color:#fff" onclick="startTest(3)">Green (हरा)</button>
+        <button class="cbtn" style="background:#3b82f6;color:#fff" onclick="startTest(4)">Blue (नीला)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;font-size:19px">स्क्रीन में क्या खराबी पकड़नी चाहिए?</h2>
+      <ul>
+        <li><strong>White Screen पर:</strong> अगर स्क्रीन पर हल्के सफ़ेद चमकते हुए धब्बे (Pressure/White Spots) दिखें, तो स्क्रीन पर दबाव पड़ा है।</li>
+        <li><strong>Black Screen पर:</strong> अगर किनारों से तेज सफ़ेद रोशनी बाहर आ रही है या कोई बिंदु लगातार लाल/हरा चमक रहा है, तो वह Stuck/Dead Pixel है।</li>
+      </ul>
+      <p style="margin-bottom:0;color:#065f46;font-weight:600">📍 Khushboo Electronics, Sunderlal Market, Near Everest Cinema, Rewari | WhatsApp: +91 72067 70673</p>
+    </div>
+  </div>
+
+  <script>
+    const palette = ['#ffffff','#000000','#ef4444','#22c55e','#3b82f6'];
+    let idx = 0;
+    const ov = document.getElementById('overlay');
+    document.getElementById('res').textContent = 'Detected Screen Resolution: ' + screen.width + ' x ' + screen.height + ' px';
+    function startTest(i){
+      idx = i;
+      ov.style.background = palette[idx];
+      ov.style.display = 'block';
+      if(ov.requestFullscreen) ov.requestFullscreen().catch(()=>{});
+    }
+    function nextColor(){
+      idx = (idx + 1) % palette.length;
+      ov.style.background = palette[idx];
+    }
+    document.addEventListener('fullscreenchange', () => {
+      if(!document.fullscreenElement) ov.style.display = 'none';
+    });
+    window.addEventListener('keydown', e => {
+      if(e.key === 'Escape'){ ov.style.display = 'none'; if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
+    });
+  </script>
+</body>
+</html>
